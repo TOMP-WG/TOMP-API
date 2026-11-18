@@ -12,6 +12,20 @@ progresses when you call the next endpoint yourself (no automatic/time-based sim
 Every request is validated against the real `../TOMP-API.yaml` spec via
 `express-openapi-validator`, so this doubles as a contract check for client integrations.
 
+## Requirements
+
+- **Node.js 18+** (LTS) and **npm** - the sandbox is plain Node/Express, no other runtime needed.
+  Check with `node -v` / `npm -v`; install from [nodejs.org](https://nodejs.org/) or a version
+  manager (`nvm`, `nvm-windows`, `fnm`, ...).
+- A **Bash shell** to run `start-providers.sh` - already available on macOS/Linux; on Windows use
+  Git Bash (ships with [Git for Windows](https://git-scm.com/downloads/win)) or WSL. Plain
+  PowerShell works too, via `start-providers.ps1`.
+- **Git**, to clone this repo (you presumably already have it).
+- Optional, only if you want to run the Postman collection outside of Postman itself: **Newman**
+  (`npx newman ...` below needs no separate install - `npx` fetches it on first use).
+- No database, Docker, or other services to install - state is kept in memory and mirrored to a
+  local JSON file (see "Design notes" below).
+
 ## Run it
 
 ```bash
@@ -58,6 +72,13 @@ operator, with its own mode and example vehicles in Amsterdam and/or Utrecht
 | `uber` | Uber | taxi | Amsterdam, Utrecht |
 | `bolt` | Bolt | taxi | Amsterdam |
 | `viavan` | ViaVan | taxi | Utrecht |
+
+> **Disclaimer:** these operator names are used purely as realistic, recognizable placeholder
+> labels for example data (shared-bicycle, moped and taxi operators in the Netherlands). None of
+> these companies are involved in, affiliated with, or endorse this sandbox in any way; no real
+> data, API, or branding of theirs is used - only their public name as a stand-in for "some bike
+> operator" / "some taxi operator". Swap `src/data/providers.js` for your own names if that matters
+> for your use case.
 
 `search-offers` always returns a walking offer, plus the active provider's own offer **only**
 when `travel_specification.from` falls within that provider's seeded coverage - so a taxi-only
