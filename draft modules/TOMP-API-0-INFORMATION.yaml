@@ -97,7 +97,7 @@ paths:
       parameters:
         - $ref: "../TOMP-API-1-CORE.yaml#/components/parameters/acceptLanguage"
         - $ref: "../TOMP-API-1-CORE.yaml#/components/parameters/authorization"
-        - $ref: "../TOMP-API-1-CORE.yaml#/components/parameters/productId"
+        - $ref: "../TOMP-API-1-CORE.yaml#/components/parameters/optionalProductId"
         - in: query
           name: user-profile
           description: user profile name, as specified in the user profiles
