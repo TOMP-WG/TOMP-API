@@ -549,8 +549,9 @@ components:
         profile:
           $ref: "#/components/schemas/userProfileReference"
         groupSize:
-          description: in case of a travelling party, specify the (sub)group size with equivalent attributes
+          description: in case of a travelling party, specify the (sub)group size with equivalent attributes; deprecated: list each traveller individually instead
           type: number
+          deprecated: true
 
     classOfUse:
       x-semantics:
