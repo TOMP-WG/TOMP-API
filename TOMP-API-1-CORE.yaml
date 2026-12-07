@@ -1686,6 +1686,7 @@ components:
       type: object
       required:
       - type
+      - geometry
       - properties
       properties:
         type:
@@ -1695,6 +1696,7 @@ components:
           $ref: "#/components/schemas/shortString"
         geometry:
           $ref: "#/components/schemas/geojsonGeometry"
+          nullable: true
         properties:
           $ref: "#/components/schemas/geojsonFeatureProperties"
         links:
